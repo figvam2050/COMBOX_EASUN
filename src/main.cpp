@@ -116,7 +116,7 @@ static uint16_t modbus_crc16(const volatile uint8_t *data, uint16_t len) {
 #define DISCHARGE_CURRENT_LIMIT_DEFAULT 0
 
 #define CHARGE_VOLTAGE_LIMIT_VISION 540       // 54.0 V (3.600 V/cell * 15): Vision V-LFP48100 datasheet profile (DIP1 OFF, DIP2 OFF)
-#define CHARGE_VOLTAGE_LIMIT_VICTRON 532      // 53.2 V (3.546 V/cell * 15): Victron/Pylontech 15S profile (DIP2 ON, overrides DIP1)
+#define CHARGE_VOLTAGE_LIMIT_VICTRON 535      // 53.5 V (DIP2 ON, overrides DIP1)
 #define CHARGE_VOLTAGE_LIMIT_FLOAT 510        // 51.0 V (3.400 V/cell * 15): float/buffer profile (DIP1 ON, DIP2 OFF)
 #define CHARGE_VOLTAGE_LIMIT_STORAGE 488      // 48.8 V (3.253 V/cell * 15): storage ~60% profile (DIP3 ON, overrides DIP1/DIP2)
 #define CHARGE_VOLTAGE_LIMIT_STATIC CHARGE_VOLTAGE_LIMIT_VISION
@@ -158,27 +158,29 @@ static uint16_t modbus_crc16(const volatile uint8_t *data, uint16_t len) {
 #define DIP2_PROFILE_VICTRON_MASK 0x02
 // DIP3 (SW3, weight 4, PB14): Storage ~60% profile (48.8 V, overrides DIP1/DIP2).
 // PCS-485 runs in permanent passive Mirror mode; Smart Plug & Play fast poll is always active.
+// DIP3 (SW3): disabled.
 #define DIP3_STORAGE_PROFILE_MASK 0x04
-// DIP4 (SW4, weight 8, PB15): per-pack charge current limit (OFF = 50 A, ON = 15 A).
-#define DIP_CHARGE_CURRENT_LIMIT_30A 0x08
-// DIP5 (SW5, weight 16, PC6): pulse balancing swing mode ("гойдалка", LED1 1 Hz blink).
-#define DIP_FORCED_BALANCE_MASK 0x10
+// DIP5 (SW5, weight 16, PC6): per-pack charge current limit (OFF = 50 A, ON = 15 A). DIP4 is disabled.
+#define DIP_CHARGE_CURRENT_LIMIT_30A 0x10
+// Forced balance / pulse swing disabled.
+#define DIP_FORCED_BALANCE_MASK 0x00
 
 static inline bool dip_is_storage_profile(uint8_t code) {
-  return (code & DIP3_STORAGE_PROFILE_MASK) != 0;
+  (void)code;
+  return false; // DIP3 disabled
 }
 
 static inline bool dip_is_victron_profile(uint8_t code) {
-  return ((code & DIP2_PROFILE_VICTRON_MASK) != 0) && !dip_is_storage_profile(code);
+  return (code & DIP2_PROFILE_VICTRON_MASK) != 0; // DIP2 ON = 53.5V (priority over DIP1)
 }
 
 static inline bool dip_is_float_profile(uint8_t code) {
-  return ((code & DIP_PROFILE_CODE_90) != 0) && !dip_is_victron_profile(code) &&
-         !dip_is_storage_profile(code);
+  return ((code & DIP_PROFILE_CODE_90) != 0) && !dip_is_victron_profile(code); // DIP1 ON = 51.0V
 }
 
 static inline bool dip_is_forced_balance(uint8_t code) {
-  return ((code & DIP_FORCED_BALANCE_MASK) != 0) && !dip_is_storage_profile(code);
+  (void)code;
+  return false; // Pulse balancing swing ("гойдалка") disabled
 }
 #define BG_PROBE_INTERVAL_MS 2000UL // background probe every 2 s for fast pack re-discovery
 
@@ -3300,7 +3302,7 @@ static void bms_advance_poll_address(uint32_t now) {
 
 static uint8_t dip_read_code(void) {
   uint8_t code = (uint8_t)((~GPIO_ISTAT(DIP_GPIO_PORT) >> 12) & 0x0FU);
-  if (!(GPIO_ISTAT(DIP5_GPIO_PORT) & DIP5_GPIO_PIN)) code |= DIP_FORCED_BALANCE_MASK;
+  if (!(GPIO_ISTAT(DIP5_GPIO_PORT) & DIP5_GPIO_PIN)) code |= DIP_CHARGE_CURRENT_LIMIT_30A;
   return code;
 }
 
