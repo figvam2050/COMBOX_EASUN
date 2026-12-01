@@ -512,75 +512,57 @@ hr {
 Ці кабелі працюють тільки тоді, коли кожна сторона ввімкнена у свій відповідний роз'єм правильним кінцем.</p>
 </blockquote>
 <hr/>
-<div class="table-card"><h4 id="1-can-com-box-easun-isolar-smg-iii">🔌 Кабель 1: Комплектний крос-кабель CAN (COM-Box ↔ Інвертор Easun ISolar-SMG-III)</h4><p>Це спеціальний готовий кабель для передачі телеметрії та лімітів за протоколом Pylontech CAN (500 кбіт/с) між портом <code>PCS-CAN</code> коробки COM-Box та портом <code>BMS</code> інвертора Easun ISolar-SMG-III:</p><table>
+<div class="table-card"><h4 id="1-rs485-com-box-pcs-485-easun-isolar-smg-iii-bms-rs-485">🔌 Кабель 1: Крос-кабель RS485 (COM-Box <code>PCS-485</code> ↔ Інвертор Easun ISolar-SMG-III <code>BMS RS-485</code>)</h4><p>Це кабель для передачі телеметрії та лімітів за протоколом RS485 (<code>9600</code> bps, <code>Program 05 = LI2</code> / Pylon US2000) між портом <code>PCS-485</code> коробки COM-Box та портом <code>BMS (RS-485)</code> інвертора Easun ISolar-SMG-III:</p><table>
 <thead>
 <tr>
-<th style="text-align: center;">Загальний вигляд кабелю CAN</th>
-<th style="text-align: center;">Штекер COM-Box <code>(P8.7)</code></th>
-<th style="text-align: center;">Штекер Easun ISolar-SMG-III <code>(P4.5)</code></th>
+<th style="text-align: center;">Розпіновка <code>PCS-485</code> (COM-Box)</th>
+<th style="text-align: center;">Панель портів інвертора Easun</th>
+<th style="text-align: center;">Розпіновка <code>RS485</code> (Easun)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><img alt="Кабель CAN Easun" src="docs/images/cable_can_deye_labels.jpg"/></td>
-<td style="text-align: center;"><img alt="Роз'єм P8.7" src="docs/images/cable_can_deye_p87.jpg"/></td>
-<td style="text-align: center;"><img alt="Роз'єм P4.5" src="docs/images/cable_can_deye_p45.jpg"/></td>
+<td style="text-align: center;"><img alt="COM-Box PCS-485" src="docs/images/combox_pcs485_pinout.jpg"/></td>
+<td style="text-align: center;"><img alt="Порти Easun" src="docs/images/easun_ports_panel.jpg"/></td>
+<td style="text-align: center;"><img alt="Easun RS485" src="docs/images/easun_rs485_pinout.png"/></td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong>Маркування: <code>P8.7</code> ↔ <code>P4.5</code></strong></td>
-<td style="text-align: center;"><strong>Розшито піни 8 та 7</strong></td>
-<td style="text-align: center;"><strong>Розшито піни 4 та 5</strong></td>
+<td style="text-align: center;"><strong><code>Pin 6</code> = A, <code>Pin 5</code> = B</strong></td>
+<td style="text-align: center;"><strong>Порт <code>6</code> (BMS / RS-485)</strong></td>
+<td style="text-align: center;"><strong><code>Pin 2/7</code> = A, <code>Pin 1/8</code> = B</strong></td>
 </tr>
 </tbody>
 </table></div>
 
 
-<div class="table-card"><p><strong>Фактичне підключення на живому об'єкті:</strong></p><table>
+<blockquote>
+<p>[!NOTE]
+Фото готового обтиснутого кабелю буде додано пізніше після тестування на об'єкті.</p>
+</blockquote>
+<div class="table-card"><p><strong>Таблиця та правила підключення кабелю RS485:</strong></p><table>
 <thead>
 <tr>
-<th style="text-align: center;">Штекер <code>(P8.7)</code> увімкнено в COM-Box (<code>PCS-CAN</code>)</th>
-<th style="text-align: center;">Штекер <code>(P4.5)</code> увімкнено в інвертор Easun ISolar-SMG-III (<code>BMS</code>)</th>
+<th style="text-align: center;">Сторона COM-Box (<code>PCS-485</code>)</th>
+<th style="text-align: center;">Сторона Easun (<code>BMS RS-485</code>)</th>
+<th style="text-align: left;">Сигнал</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><img alt="COM-Box PCS-CAN P8.7" src="docs/images/combox_connected_can_cable.jpg"/></td>
-<td style="text-align: center;"><img alt="Easun BMS P4.5" src="docs/images/deye_connected_cable.jpg"/></td>
+<td style="text-align: center;"><strong>Pin 6 (<code>BMS-485A</code>)</strong></td>
+<td style="text-align: center;"><strong>Pin 2</strong> (або <strong>Pin 7</strong>) <strong><code>RS485-A</code></strong></td>
+<td style="text-align: left;">RS485 A (+)</td>
 </tr>
 <tr>
-<td style="text-align: center;">➡️ <strong>Порт <code>PCS-CAN</code> (COM-Box)</strong></td>
-<td style="text-align: center;">➡️ <strong>Порт <code>BMS</code> (Інвертор Easun ISolar-SMG-III)</strong></td>
-</tr>
-</tbody>
-</table></div>
-
-<div class="table-card"><p><strong>Таблиця та правила підключення кабелю CAN:</strong></p><table>
-<thead>
-<tr>
-<th style="text-align: left;">Бірка на кабелі</th>
-<th style="text-align: center;">Розшиті піни</th>
-<th style="text-align: left;">Куди ПІДКЛЮЧАТИ</th>
-<th style="text-align: left;">Сигнали та призначення</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong><code>BATTERY (P8.7)</code></strong></td>
-<td style="text-align: center;"><strong>Pin 8, Pin 7</strong></td>
-<td style="text-align: left;">➡️ <strong>COM-Box (порт <code>PCS-CAN</code>)</strong></td>
-<td style="text-align: left;"><strong>Pin 8</strong> = CAN-H, <strong>Pin 7</strong> = CAN-L коробки COM-Box</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>PCS CAN (P4.5)</code></strong></td>
-<td style="text-align: center;"><strong>Pin 4, Pin 5</strong></td>
-<td style="text-align: left;">➡️ <strong>Інвертор Easun ISolar-SMG-III (порт <code>BMS</code>)</strong></td>
-<td style="text-align: left;"><strong>Pin 4</strong> = CAN-H, <strong>Pin 5</strong> = CAN-L інвертора Easun ISolar-SMG-III</td>
+<td style="text-align: center;"><strong>Pin 5 (<code>BMS-485B</code>)</strong></td>
+<td style="text-align: center;"><strong>Pin 1</strong> (або <strong>Pin 8</strong>) <strong><code>RS485-B</code></strong></td>
+<td style="text-align: left;">RS485 B (-)</td>
 </tr>
 </tbody>
 </table></div>
 
 <ul>
-<li><strong>Чому це працює:</strong> Кабель забезпечує прямий зв'язок CAN-H (8 ──► 4) та CAN-L (7 ──► 5).</li>
+<li><strong>Примітка:</strong> У роз'ємі інвертора Easun ISolar-SMG-III контакт <code>GND</code> відсутній, тому з боку COM-Box <code>Pin 1 (GND)</code> не підключається.</li>
 <li><strong>Увага:</strong> Не вмикайте кінець <code>BATTERY (P8.7)</code> в акумулятор Vision! У Vision на пінах 7 і 8 CAN відсутній.</li>
 <li><strong>Якщо переплутати сторони місцями:</strong> COM-Box не отримає сигналу на пінах 8/7, а Easun ISolar-SMG-III отримає сигнал на пінах RS-485 замість CAN. Інвертор видасть помилку <strong><code>F20 BMS Comm Fault</code></strong>.</li>
 </ul>
