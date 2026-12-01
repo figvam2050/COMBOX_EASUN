@@ -3384,7 +3384,8 @@ int main(void) {
   leds_init();
   rs485_init();
   pcs_uart_init(); // PCS-485 port (permanent passive Mirror mode)
-  can_init_500k();
+  // CAN bus disabled for Easun ISolar-SMG-III (RS485/RS232 only)
+  // can_init_500k();
   watchdog_init();
 
   uint32_t last_can = 0, last_dip_poll = 0;
@@ -3392,7 +3393,7 @@ int main(void) {
   while (1) {
     watchdog_feed();
     uint32_t now = millis();
-    can_rx_service(now);   // drain FIFO0 & track inverter 0x305 heartbeat
+    // can_rx_service(now);   // CAN bus disabled for Easun ISolar-SMG-III
     pcs_poll_service(now); // drain PCS-485 passive mirror every pass
     if (now - last_dip_poll >= 250) {
       last_dip_poll = now;
